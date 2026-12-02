@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AffiliateFlow Studio — Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: #0b0b0f;
+      --card: #111116;
+      --elevated: #18181f;
+      --elevated-hover: #22222c;
+      --border: #23232d;
+      --border-strong: #323240;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #ff6722;
+      --accent-hover: #ff8044;
+      --accent-text: #050507;
+      --accent-soft: rgba(255, 103, 34, 0.14);
+      --accent-soft-text: #ff9a6c;
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --success-text: #bbf7d0;
+      --tag-done-text: #86efac;
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --danger-text: #fecaca;
+      --yellow: #eab308;
+      --yellow-soft: rgba(234, 179, 8, 0.14);
+      --tag-warn-text: #fde047;
+      --banner-text: #fef08a;
+      --console-bg: #030304;
+      --console-text: #cbd5e1;
+      --radius-card: 12px;
+      --radius-ctrl: 8px;
+      --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --card: #ffffff;
+      --elevated: #f1f5f9;
+      --elevated-hover: #e2e8f0;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #475569;
+      --accent: #c2410c;
+      --accent-hover: #9a3412;
+      --accent-text: #ffffff;
+      --accent-soft: rgba(194, 65, 12, 0.12);
+      --accent-soft-text: #9a3412;
+      --green: #16a34a;
+      --green-soft: rgba(21, 128, 61, 0.12);
+      --success-text: #166534;
+      --tag-done-text: #166534;
+      --red: #dc2626;
+      --red-soft: rgba(185, 28, 28, 0.1);
+      --danger-text: #991b1b;
+      --yellow: #d97706;
+      --yellow-soft: rgba(180, 83, 9, 0.12);
+      --tag-warn-text: #92400e;
+      --banner-text: #92400e;
+      --console-bg: #f8fafc;
+      --console-text: #1e293b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    ::selection { background: var(--accent-soft); color: var(--text); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); }
+    .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      gap: 14px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-weight: 500;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .nav-btn:not(.active):hover { color: var(--text); background: var(--elevated); }
+    .nav-btn.active, .nav-btn.active:hover { color: var(--accent-text); background: var(--accent); font-weight: 700; }
+
+    .status-pills { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .pill:hover { border-color: var(--border-strong); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+    .dot.ok { background: var(--green); }
+    .dot.warn { background: var(--yellow); }
+    .dot.err { background: var(--red); }
+
+    /* Quick Run Bar */
+    .quick-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .quick-input-wrap { flex: 1; min-width: 240px; position: relative; display: flex; align-items: center; }
+    .quick-input-wrap input { padding-right: 90px; margin: 0; }
+    .kbd-hint {
+      position: absolute;
+      right: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+    .quick-bar select { width: auto; min-width: 195px; margin: 0; }
+    .quick-bar button { margin: 0; white-space: nowrap; }
+
+    /* App Body */
+    .app-body { display: flex; flex: 1; overflow: hidden; min-height: 0; }
+    .tab-panel { display: none; flex: 1; overflow: hidden; min-height: 0; }
+    .tab-panel.active { display: flex; }
+
+    aside {
+      width: 315px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    main { flex: 1; padding: 22px 26px; overflow-y: auto; min-width: 0; }
+    .scroll-page { flex: 1; padding: 26px; overflow-y: auto; max-width: 1180px; margin: 0 auto; width: 100%; }
+
+    h1, h2, h3 { margin: 0; letter-spacing: -0.02em; color: var(--text); }
+    h2 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+    h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    /* Form Controls */
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 12px;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    input[type="text"], input[type="number"], input[type="password"], select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      caret-color: var(--accent);
+      padding: 9px 12px;
+      border-radius: var(--radius-ctrl);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 150ms ease;
+    }
+
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .checkbox-row input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+
+    /* Buttons */
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid transparent;
+      padding: 9px 15px;
+      border-radius: var(--radius-ctrl);
+      font-weight: 700;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+    }
+    button:hover:not(:disabled) { background: var(--accent-hover); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.secondary { background: var(--elevated); color: var(--text); border-color: var(--border-strong); font-weight: 600; }
+    button.secondary:hover:not(:disabled) { background: var(--elevated-hover); }
+    button.danger { background: var(--red-soft); color: var(--danger-text); border-color: rgba(239, 68, 68, 0.35); font-weight: 600; }
+    button.danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.25); }
+    button.success { background: var(--green-soft); color: var(--success-text); border-color: rgba(34, 197, 94, 0.35); font-weight: 600; }
+    button.success:hover:not(:disabled) { background: rgba(34, 197, 94, 0.25); }
+    button.sm { padding: 6px 11px; font-size: 12px; margin-top: 0; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+    .btn-row button { margin-top: 0; }
+
+    /* Filter chips */
+    .filter-chips { display: flex; gap: 6px; }
+    .chip {
+      flex: 1;
+      text-align: center;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      margin: 0;
+    }
+    .chip.active, .chip.active:hover { background: var(--accent-soft); color: var(--accent-soft-text); border-color: rgba(255, 103, 34, 0.4); }
+    .chip:not(.active):hover { background: var(--elevated); color: var(--text); }
+
+    /* Sidebar Job Items */
+    .job-item {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .job-item:hover { border-color: var(--border-strong); background: var(--elevated); }
+    .job-item.active { border-color: var(--accent); background: var(--accent-soft); }
+    .job-title { font-weight: 600; font-size: 13px; margin-bottom: 4px; line-height: 1.35; color: var(--text); }
+    .job-meta { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+    .stage-dots { display: flex; gap: 4px; margin-top: 7px; flex-wrap: wrap; }
+    .tag { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: var(--elevated); color: var(--muted); font-weight: 600; }
+    .tag.done { background: var(--green-soft); color: var(--tag-done-text); }
+    .tag.warn { background: var(--yellow-soft); color: var(--tag-warn-text); }
+
+    /* List Rows inside cards */
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+    }
+    .list-row:first-of-type { border-top: none; padding-top: 4px; }
+
+    /* Subtabs & Batch bar */
+    .subtabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin: 16px 0; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .subtab-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .subtab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      margin: 0;
+    }
+    .subtab-btn:hover { color: var(--text); background: var(--elevated); }
+    .subtab-btn.active { background: var(--elevated); color: var(--accent); border-color: var(--border-strong); font-weight: 600; }
+
+    .batch-edit-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 103, 34, 0.45);
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .batch-edit-bar.visible { display: flex; }
+
+    /* Shots */
+    .shot-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .shot-card.dirty { border-color: var(--accent); }
+    .shot-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+    .badge { background: var(--accent-soft); color: var(--accent-soft-text); border: 1px solid rgba(255, 103, 34, 0.35); padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+    audio { height: 34px; max-width: 100%; }
+
+    /* Video preview */
+    .video-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px;
+      text-align: center;
+    }
+    .video-box video { width: 100%; max-height: 400px; border-radius: 8px; background: #000; margin: 10px 0; }
+    .video-box a { color: var(--accent); font-size: 12px; text-decoration: none; font-weight: 600; }
+    .video-box a:hover { text-decoration: underline; underline-offset: 3px; }
+
+    /* Alert & Empty & Skeleton */
+    .alert-box {
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: var(--danger-text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .onboarding-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--yellow-soft);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      color: var(--banner-text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .onboarding-banner.visible { display: flex; }
+
+    .console-select {
+      width: auto;
+      max-width: 260px;
+      padding: 4px 8px;
+      font-size: 12px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 6px;
+    }
+
+    .empty-state {
+      max-width: 540px;
+      margin: 40px auto;
+      padding: 28px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+    }
+    .empty-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: var(--accent); }
+
+    .skeleton {
+      height: 68px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--card) 25%, var(--elevated) 50%, var(--card) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite linear;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    /* Console Drawer */
+    .console-bar { background: var(--surface); border-top: 1px solid var(--border); flex-shrink: 0; }
+    .console-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 20px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .console-header:hover { color: var(--text); }
+    .console-body {
+      display: none;
+      height: 200px;
+      border-top: 1px solid var(--border);
+      background: var(--console-bg);
+      padding: 10px 20px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .console-body.open { display: block; }
+    .log-line { white-space: pre-wrap; word-break: break-word; color: var(--console-text); }
+
+    pre.json-view {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      overflow-x: auto;
+      max-height: 300px;
+      color: var(--console-text);
+      margin: 10px 0 0;
+    }
+
+    /* Toast */
+    .toast-stack { position: fixed; top: 16px; right: 16px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; max-width: 360px; }
+    .toast {
+      background: var(--elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .toast.ok { border-color: rgba(34, 197, 94, 0.5); }
+    .toast.err { border-color: rgba(239, 68, 68, 0.5); color: var(--danger-text); }
+
+    @media (max-width: 900px) {
+      .tab-panel.active { flex-direction: column; }
+      aside { width: 100%; max-height: 230px; border-right: none; border-bottom: 1px solid var(--border); }
+      main, .scroll-page { padding: 16px; }
+      header, .quick-bar { padding: 10px 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <span>AffiliateFlow Studio</span>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Điều hướng chính">
+      <button class="nav-btn active" onclick="switchTab('studio', this)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+        Studio &amp; Jobs
+      </button>
+      <button class="nav-btn" onclick="switchTab('runner', this)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Tạo Video Mới
+      </button>
+      <button class="nav-btn" onclick="switchTab('growth', this)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        Tối ưu &amp; Tự động hóa
+      </button>
+      <button class="nav-btn" onclick="switchTab('settings', this)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Cấu hình &amp; Đăng nhập
+      </button>
+    </nav>
+
+    <div class="status-pills" id="statusPills">
+      <div class="pill" role="button" tabindex="0" onclick="switchTab('settings', document.querySelectorAll('.nav-btn')[3])" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" title="Đi tới Quản lý Gemini API Key Pool"><span class="dot" id="dotKey"></span><span>Gemini Keys (0)</span></div>
+      <div class="pill" role="button" tabindex="0" onclick="switchTab('settings', document.querySelectorAll('.nav-btn')[3])" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" title="Đi tới Đăng nhập Profile"><span class="dot" id="dotProfiles"></span><span>Profiles (0/3)</span></div>
+      <div class="pill" role="button" tabindex="0" onclick="switchTab('growth', document.querySelectorAll('.nav-btn')[2])" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" title="Đi tới Google Sheets Daemon"><span class="dot" id="dotDaemon"></span>Daemon</div>
+      <button id="btnThemeToggle" class="secondary sm" onclick="toggleTheme()" aria-label="Chuyển giao diện Sáng/Tối" title="Chuyển giao diện Sáng/Tối">Sáng</button>
+    </div>
+  </header>
+
+  <!-- 1-CLICK QUICK LAUNCH BAR -->
+  <div class="quick-bar">
+    <div class="quick-input-wrap">
+      <input type="text" id="quickUrl" placeholder="Dán 1 link (hoặc nhiều link cách nhau bởi dấu cách) Shopee / Lazada / TikTok để chạy ngay..." onkeydown="if(event.key==='Enter') quickLaunch()" />
+      <span class="kbd-hint mono">Ctrl+K</span>
+    </div>
+    <select id="quickPreset" onchange="applyPreset(this.value)" aria-label="Chọn cấu hình chạy nhanh">
+      <option value="last">Cấu hình gần nhất (Tự nhớ)</option>
+      <option value="fast_draft">Siêu tốc (Ken Burns • Draft)</option>
+      <option value="veo_schedule">Chất lượng cao (Veo 3.1 • Schedule)</option>
+      <option value="render_only">Chỉ Render MP4 (Không đăng)</option>
+    </select>
+    <button onclick="quickLaunch()">Chạy 1-Click</button>
+  </div>
+
+  <div class="app-body">
+    <!-- TAB 1: STUDIO & JOBS -->
+    <section id="tab-studio" class="tab-panel active">
+      <aside>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0">Danh sách Jobs (<span id="jobCount" class="tabular">0</span>)</h3>
+          <button class="secondary sm" onclick="loadJobs()">Làm mới</button>
+        </div>
+        <input type="text" id="jobSearch" placeholder="Tìm tên hoặc Product ID..." oninput="renderJobList()" />
+        <div class="filter-chips" role="group" aria-label="Lọc trạng thái Job">
+          <button class="chip active" onclick="setJobFilter('all', this)">Tất cả</button>
+          <button class="chip" onclick="setJobFilter('done', this)">Hoàn tất</button>
+          <button class="chip" onclick="setJobFilter('pending', this)">Chưa xong</button>
+        </div>
+        <div id="jobList" style="display:flex;flex-direction:column;gap:8px">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </div>
+      </aside>
+
+      <main id="workspace">
+        <div id="onboardingBanner" class="onboarding-banner"></div>
+        <div id="workspaceContent">
+          <div class="empty-state">
+            <div class="empty-head">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              <h2 style="margin:0">Chọn một Job hoặc dán link ở thanh trên</h2>
+            </div>
+            <p class="muted">Dùng thanh <strong>Chạy 1-Click</strong> phía trên để dán link sản phẩm và chạy ngay bằng cấu hình đã lưu, hoặc chọn Job bên trái để sửa thoại TTS hàng loạt và xuất bản.</p>
+            <div class="btn-row">
+              <button onclick="document.getElementById('quickUrl').focus()">Dán link chạy ngay</button>
+              <button class="secondary" onclick="switchTab('runner', document.querySelectorAll('.nav-btn')[1])">Mở cấu hình chi tiết</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- TAB 2: RUN PIPELINE -->
+    <section id="tab-runner" class="tab-panel">
+      <div class="scroll-page">
+        <h2>Khởi chạy Pipeline Sản xuất Video</h2>
+        <p class="muted" style="margin-bottom:18px">Các thiết lập hoa hồng, giọng đọc và chế độ xuất bản được tự động lưu cho lần chạy tiếp theo.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Chạy đơn lẻ sản phẩm</h3>
+            <label for="runUrl">Link sản phẩm (Shopee / Lazada / TikTok Shop)</label>
+            <input type="text" id="runUrl" placeholder="https://shopee.vn/..." />
+
+            <label for="runAffUrl">Link Affiliate tùy chọn (bỏ trống để tự tạo Sub_ID)</label>
+            <input type="text" id="runAffUrl" placeholder="https://shope.ee/..." />
+
+            <div class="grid-2" style="gap:10px">
+              <div>
+                <label for="runCommission">Tỷ lệ hoa hồng (VD: 0.08 = 8%)</label>
+                <input type="number" id="runCommission" value="0.08" step="0.01" min="0" max="1" onchange="saveRunnerPrefs()" />
+              </div>
+              <div>
+                <label for="runVoice">Giọng đọc TTS (Gemini)</label>
+                <select id="runVoice" onchange="saveRunnerPrefs()">
+                  <option value="Aoede">Aoede (Nữ, tự nhiên)</option>
+                  <option value="Kore">Kore (Nữ, ấm áp)</option>
+                  <option value="Leda">Leda (Nữ, trẻ trung)</option>
+                  <option value="Puck">Puck (Nam, năng động)</option>
+                  <option value="Charon">Charon (Nam, trầm)</option>
+                  <option value="Fenrir">Fenrir (Nam, mạnh mẽ)</option>
+                </select>
+              </div>
+            </div>
+
+            <label for="runPublishMode">Chế độ xuất bản</label>
+            <select id="runPublishMode" onchange="saveRunnerPrefs()">
+              <option value="none">Chỉ Render Video (Không đăng)</option>
+              <option value="draft" selected>Lưu Bản Nháp (Draft) trên 3 kênh</option>
+              <option value="schedule">Tự động Lên Lịch (Schedule)</option>
+            </select>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="runAutoFlow" onchange="saveRunnerPrefs()" />
+              Dùng Google Flow (Veo 3.1) tạo video AI
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="runSkipAff" onchange="saveRunnerPrefs()" />
+              Bỏ qua bước tạo link Affiliate
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="runForce" />
+              Chạy lại toàn bộ các bước (--force)
+            </label>
+
+            <button onclick="startSingleRun()">Bắt đầu sản xuất Video</button>
+          </div>
+
+          <div class="card">
+            <h3>Chạy hàng loạt (Batch từ links.txt)</h3>
+            <p class="muted">Dán mỗi link sản phẩm trên một dòng. Danh sách được lưu vào <code class="mono">links.txt</code> và chạy tuần tự.</p>
+            <label for="batchUrls">Danh sách URL sản phẩm</label>
+            <textarea id="batchUrls" rows="9" placeholder="https://shopee.vn/san-pham-1&#10;https://www.lazada.vn/san-pham-2"></textarea>
+
+            <div class="grid-2" style="gap:10px">
+              <div>
+                <label for="batchCommission">Hoa hồng mặc định</label>
+                <input type="number" id="batchCommission" value="0.08" step="0.01" />
+              </div>
+              <div>
+                <label for="batchPublishMode">Chế độ đăng</label>
+                <select id="batchPublishMode">
+                  <option value="none">Không đăng</option>
+                  <option value="draft" selected>Bản nháp (Draft)</option>
+                  <option value="schedule">Lên lịch (Schedule)</option>
+                </select>
+              </div>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="batchAutoFlow" />
+              Bật Veo 3.1 Auto Flow cho tất cả
+            </label>
+
+            <div class="btn-row">
+              <button onclick="startBatchRun()">Chạy Batch Links</button>
+              <button class="secondary" onclick="saveLinksOnly()">Lưu links.txt</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GROWTH & AUTOMATION -->
+    <section id="tab-growth" class="tab-panel">
+      <div class="scroll-page">
+        <h2>Tối ưu Doanh thu &amp; Tự động hóa</h2>
+        <p class="muted" style="margin-bottom:18px">Đồng bộ Google Sheets tự động, nhân bản các video có tỷ lệ chuyển đổi cao và giám sát tồn kho sản phẩm.</p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Google Sheets Sync &amp; Daemon</h3>
+            <p class="muted">Tự động đọc các dòng có trạng thái <code class="mono">NEW</code> từ Google Sheet để sản xuất video và đẩy thống kê về Sheet.</p>
+            <label for="daemonInterval">Chu kỳ quét Daemon (giây)</label>
+            <input type="number" id="daemonInterval" value="120" min="30" />
+            <label class="checkbox-row">
+              <input type="checkbox" id="sheetAutoFlow" />
+              Dùng Veo 3.1 Auto Flow
+            </label>
+            <div class="btn-row">
+              <button onclick="runAction('sheet-sync', { autoFlow: valChecked('sheetAutoFlow') })">Đồng bộ Ngay</button>
+              <button id="btnDaemonToggle" class="success" onclick="toggleDaemon()">Bật Daemon</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Tối ưu &amp; Nhân bản Video Thắng</h3>
+            <p class="muted">Đồng bộ dữ liệu Affiliate gần đây và tự động nhân bản các video có tỷ lệ chuyển đổi cao.</p>
+            <label for="optDays">Số ngày thống kê</label>
+            <input type="number" id="optDays" value="30" min="1" />
+            <label for="optPublishMode">Chế độ đăng bản nhân bản</label>
+            <select id="optPublishMode">
+              <option value="schedule" selected>Lên lịch (Schedule)</option>
+              <option value="draft">Bản nháp (Draft)</option>
+              <option value="none">Chỉ Render</option>
+            </select>
+            <button onclick="runAction('optimize', { days: val('optDays'), publishMode: val('optPublishMode') })">Chạy Vòng lặp Tối ưu</button>
+          </div>
+
+          <div class="card">
+            <h3>Kiểm tra Tồn kho &amp; Link</h3>
+            <p class="muted">Quét toàn bộ sản phẩm đã làm video để phát hiện link chết hoặc hết hàng, đồng thời gợi ý sản phẩm thay thế.</p>
+            <button onclick="runAction('guard-stock')">Quét Tồn kho Ngay</button>
+            <div id="stockAlertsPanel" style="margin-top:14px"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SETTINGS & SETUP -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="scroll-page">
+        <h2>Cấu hình Hệ thống &amp; Đăng nhập Profile</h2>
+        <p class="muted" style="margin-bottom:18px">Quản lý API Key, Google Sheets và phiên đăng nhập trình duyệt cho 3 hệ thống nền tảng.</p>
+
+        <div class="card">
+          <h3>Quản lý Gemini API Key Pool (Tự động đổi Key khi hết Quota)</h3>
+          <p class="muted">Thêm một hoặc nhiều API Key (mỗi dòng 1 key). Khi Key chính gặp lỗi giới hạn tốc độ (429 / hết quota), hệ thống tự động chuyển sang Key dự phòng đang bật.</p>
+
+          <div class="grid-2" style="gap:16px;margin-top:8px">
+            <div>
+              <label for="newGeminiLabel">Nhãn gợi nhớ (tùy chọn, VD: Acc Phụ 1)</label>
+              <input type="text" id="newGeminiLabel" placeholder="VD: Tài khoản Google chính" />
+
+              <label for="newGeminiKeys">Dán 1 hoặc nhiều GEMINI_API_KEY (mỗi dòng 1 key hoặc cách nhau dấu phẩy)</label>
+              <textarea id="newGeminiKeys" rows="3" class="mono" placeholder="AIzaSy...&#10;AIzaSy..."></textarea>
+
+              <div class="btn-row">
+                <button onclick="addGeminiKeys()">Thêm Key vào Pool</button>
+              </div>
+            </div>
+
+            <div>
+              <label>Danh sách Key trong Pool (<span id="poolCountLabel" class="tabular">0</span>)</label>
+              <div id="geminiKeyList" style="margin-top:6px">
+                <p class="muted">Chưa có API Key nào.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Cấu hình Google Sheets &amp; Tài nguyên (.env)</h3>
+            <label for="cfgSheetId">GOOGLE_SHEET_ID</label>
+            <input type="text" id="cfgSheetId" />
+
+            <label for="cfgSheetTab">GOOGLE_SHEET_TAB</label>
+            <input type="text" id="cfgSheetTab" />
+
+            <label for="cfgSaPath">GOOGLE_SERVICE_ACCOUNT_PATH</label>
+            <input type="text" id="cfgSaPath" />
+            <div id="saHint" class="muted" style="margin-top:5px"></div>
+
+            <div class="btn-row">
+              <button onclick="saveSettings()">Lưu Cấu hình .env</button>
+              <button class="secondary" onclick="runAction('sheet-init')">Tạo 15 cột Header Sheet</button>
+              <button class="secondary" onclick="runAction('init-sfx')">Tạo lại Bộ SFX</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Đăng nhập Profile Trình duyệt</h3>
+            <p class="muted">Mở trình duyệt Playwright để đăng nhập thủ công 1 lần. Cookie được lưu tại <code class="mono">config/profiles/</code>.</p>
+
+            <div style="margin-top:12px">
+              <div class="list-row">
+                <div>
+                  <strong>Sàn TMĐT (Shopee / Lazada / TikTok)</strong>
+                  <div class="muted" id="profEcomStatus">Đang kiểm tra...</div>
+                </div>
+                <button class="sm" onclick="runAction('login-ecom')">Đăng nhập Ecom</button>
+              </div>
+
+              <div class="list-row">
+                <div>
+                  <strong>Google Flow (Veo 3.1) &amp; YouTube Studio</strong>
+                  <div class="muted" id="profGoogleStatus">Đang kiểm tra...</div>
+                </div>
+                <button class="sm" onclick="runAction('login-google')">Đăng nhập Google</button>
+              </div>
+
+              <div class="list-row">
+                <div>
+                  <strong>TikTok Studio &amp; Meta Business</strong>
+                  <div class="muted" id="profTiktokStatus">Đang kiểm tra...</div>
+                </div>
+                <button class="sm" onclick="runAction('login-tiktok')">Đăng nhập TikTok</button>
+              </div>
+            </div>
+
+            <button style="margin-top:14px;width:100%" onclick="runAction('setup')">Chạy Setup Toàn Bộ (SFX + 3 Profiles + Sheet)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Ổn định Chất lượng Giọng Đọc (Voice Lock)</h3>
+          <p class="muted">Khóa cứng 1 giọng đọc, vùng miền và phong cách cho toàn bộ video (CLI, Batch, Google Sheets Daemon &amp; Studio) kết hợp chuẩn hóa FFmpeg (-16 LUFS, LRA=7, cắt khoảng lặng) để mọi video có âm thanh đồng nhất.</p>
+
+          <div class="grid-3" style="gap:12px">
+            <div>
+              <label for="cfgVoiceLock">Khóa giọng đọc (TTS_VOICE_LOCK)</label>
+              <select id="cfgVoiceLock">
+                <option value="">Không khóa (theo từng Job)</option>
+                <option value="Aoede">Khóa: Aoede (Nữ, tự nhiên)</option>
+                <option value="Kore">Khóa: Kore (Nữ, ấm áp)</option>
+                <option value="Leda">Khóa: Leda (Nữ, trẻ trung)</option>
+                <option value="Puck">Khóa: Puck (Nam, năng động)</option>
+                <option value="Charon">Khóa: Charon (Nam, trầm)</option>
+                <option value="Fenrir">Khóa: Fenrir (Nam, mạnh mẽ)</option>
+              </select>
+            </div>
+            <div>
+              <label for="cfgTtsAccent">Chất giọng vùng miền (TTS_ACCENT)</label>
+              <select id="cfgTtsAccent">
+                <option value="neutral">Phổ thông chuẩn</option>
+                <option value="southern">Miền Nam (Sài Gòn)</option>
+                <option value="northern">Miền Bắc (Hà Nội)</option>
+              </select>
+            </div>
+            <div>
+              <label for="cfgTtsStyle">Nhịp điệu &amp; Độ ổn định (TTS_STYLE_PRESET)</label>
+              <select id="cfgTtsStyle">
+                <option value="koc_steady">KOC ổn định (Khuyên dùng)</option>
+                <option value="energetic">Năng lượng cao</option>
+                <option value="calm">Điềm tĩnh, chậm rãi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button onclick="saveSettings()">Lưu &amp; Áp dụng Voice Lock</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BOTTOM LIVE CONSOLE -->
+  <div class="console-bar">
+    <div class="console-header" onclick="toggleConsole()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleConsole()}" role="button" tabindex="0" aria-expanded="false">
+      <span id="consoleTitle" style="display:inline-flex;align-items:center;gap:8px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        Console Tác vụ (Chưa có tác vụ đang chạy)
+      </span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select id="consoleTaskSelect" class="console-select" style="display:none" aria-label="Chọn tác vụ xem log" onclick="event.stopPropagation()" onchange="switchConsoleTask(this.value)"></select>
+        <button id="btnStopTask" class="danger sm" style="display:none" onclick="event.stopPropagation(); stopCurrentTask()">Dừng Tác vụ</button>
+        <span id="consoleToggleIcon">Mở rộng</span>
+      </div>
+    </div>
+    <div id="consoleBody" class="console-body"></div>
+  </div>
+
+  <script>
+    const PREFS_KEY = 'affiliateflow_runner_prefs_v1';
+    let allJobs = [];
+    let jobFilter = 'all';
+    let currentJobId = null;
+    let currentJobData = null;
+    let currentSubtab = 'shots';
+    let currentTaskId = null;
+    let eventSource = null;
+    let systemStatus = null;
+    let deleteConfirmId = null;
+    let dirtyShots = new Set();
+
+    const val = (id) => document.getElementById(id).value;
+    const valChecked = (id) => document.getElementById(id).checked;
+
+    function showToast(message, type = 'ok') {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      stack.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+
+    async function copyText(text, label = 'nội dung') {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`Đã copy ${label} vào Clipboard`);
+      } catch {
+        showToast('Trình duyệt chặn quyền Clipboard', 'err');
+      }
+    }
+
+    function saveRunnerPrefs() {
+      const prefs = {
+        commission: val('runCommission'),
+        voice: val('runVoice'),
+        publishMode: val('runPublishMode'),
+        autoFlow: valChecked('runAutoFlow'),
+        skipAff: valChecked('runSkipAff')
+      };
+      localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+    }
+
+    function loadRunnerPrefs() {
+      try {
+        const raw = localStorage.getItem(PREFS_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p.commission) document.getElementById('runCommission').value = p.commission;
+        if (p.voice) document.getElementById('runVoice').value = p.voice;
+        if (p.publishMode) document.getElementById('runPublishMode').value = p.publishMode;
+        document.getElementById('runAutoFlow').checked = Boolean(p.autoFlow);
+        document.getElementById('runSkipAff').checked = Boolean(p.skipAff);
+      } catch {}
+    }
+
+    function applyPreset(preset) {
+      if (preset === 'fast_draft') {
+        document.getElementById('runAutoFlow').checked = false;
+        document.getElementById('runPublishMode').value = 'draft';
+      } else if (preset === 'veo_schedule') {
+        document.getElementById('runAutoFlow').checked = true;
+        document.getElementById('runPublishMode').value = 'schedule';
+      } else if (preset === 'render_only') {
+        document.getElementById('runAutoFlow').checked = false;
+        document.getElementById('runPublishMode').value = 'none';
+      } else {
+        loadRunnerPrefs();
+        return;
+      }
+      saveRunnerPrefs();
+      showToast('Đã áp dụng preset chạy nhanh');
+    }
+
+    function quickLaunch() {
+      const raw = val('quickUrl').trim();
+      if (!raw) return showToast('Hãy dán ít nhất 1 URL sản phẩm', 'err');
+      const urls = raw.split(/[\s\r\n]+/).filter((u) => u.startsWith('http'));
+      if (!urls.length) return showToast('URL không hợp lệ (phải bắt đầu bằng http)', 'err');
+
+      if (urls.length === 1) {
+        runAction('run', {
+          url: urls[0],
+          commission: val('runCommission'),
+          voice: val('runVoice'),
+          publishMode: val('runPublishMode'),
+          autoFlow: valChecked('runAutoFlow'),
+          skipAff: valChecked('runSkipAff')
+        });
+      } else {
+        runAction('batch', {
+          urlsText: urls.join('\n'),
+          commission: val('runCommission'),
+          publishMode: val('runPublishMode'),
+          autoFlow: valChecked('runAutoFlow')
+        });
+        showToast(`Phát hiện ${urls.length} link — đang chạy Batch tự động`);
+      }
+      document.getElementById('quickUrl').value = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('quickUrl').focus();
+      }
+    });
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function toggleConsole(forceOpen) {
+      const body = document.getElementById('consoleBody');
+      const icon = document.getElementById('consoleToggleIcon');
+      const header = document.querySelector('.console-header');
+      const isOpen = forceOpen !== undefined ? forceOpen : !body.classList.contains('open');
+      body.classList.toggle('open', isOpen);
+      header.setAttribute('aria-expanded', String(isOpen));
+      icon.textContent = isOpen ? 'Thu gọn' : 'Mở rộng';
+    }
+
+    function appendLog(line) {
+      const body = document.getElementById('consoleBody');
+      const div = document.createElement('div');
+      div.className = 'log-line';
+      div.textContent = line;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    async function refreshTaskSelector() {
+      try {
+        const res = await fetch('/api/tasks');
+        if (!res.ok) return;
+        const data = await res.json();
+        const select = document.getElementById('consoleTaskSelect');
+        const list = data.tasks || [];
+        if (!list.length) {
+          select.style.display = 'none';
+          return;
+        }
+        select.style.display = 'inline-block';
+        select.innerHTML = list.slice(0, 15).map((t) => {
+          const tag = t.status === 'running' ? '[Đang chạy]' : t.status === 'queued' ? '[Đang chờ]' : t.status === 'done' ? '[Xong]' : `[${t.status}]`;
+          return `<option value="${t.id}" ${t.id === currentTaskId ? 'selected' : ''}>${tag} ${t.label}</option>`;
+        }).join('');
+        const qCount = data.queueLength || 0;
+        const cur = list.find((t) => t.id === currentTaskId);
+        if (cur) {
+          const qSuffix = qCount > 0 ? ` • ${qCount} đang chờ` : '';
+          const stateText = cur.status === 'running' ? 'Đang chạy' : cur.status === 'queued' ? 'Đang chờ' : cur.status === 'done' ? 'Hoàn tất' : `Kết thúc (${cur.status})`;
+          document.getElementById('consoleTitle').textContent = `${stateText}: ${cur.label}${qSuffix}`;
+          document.getElementById('btnStopTask').style.display = (cur.status === 'running' || cur.status === 'queued') ? 'inline-flex' : 'none';
+        }
+      } catch {}
+    }
+
+    function switchConsoleTask(taskId) {
+      if (!taskId) return;
+      const opt = document.querySelector(`#consoleTaskSelect option[value="${taskId}"]`);
+      attachTaskStream(taskId, opt ? opt.textContent : taskId);
+    }
+
+    function attachTaskStream(taskId, label) {
+      currentTaskId = taskId;
+      if (eventSource) eventSource.close();
+      const body = document.getElementById('consoleBody');
+      body.innerHTML = '';
+      toggleConsole(true);
+
+      document.getElementById('consoleTitle').textContent = `Đang chạy: ${label}`;
+      document.getElementById('btnStopTask').style.display = 'inline-flex';
+      refreshTaskSelector();
+
+      eventSource = new EventSource(`/api/tasks/${taskId}/stream`);
+      eventSource.onmessage = (ev) => {
+        const msg = JSON.parse(ev.data);
+        if (msg.type === 'log') appendLog(msg.line);
+        if (msg.type === 'status') {
+          refreshTaskSelector();
+          if (msg.status === 'done' || msg.status === 'failed' || msg.status === 'stopped') {
+            document.getElementById('btnStopTask').style.display = 'none';
+            eventSource.close();
+            loadSystemStatus();
+            loadJobs();
+            if (currentJobId) selectJob(currentJobId);
+          }
+        }
+      };
+    }
+
+    async function runAction(action, payload = {}) {
+      const res = await fetch('/api/tasks/run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, ...payload })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Có lỗi xảy ra', 'err');
+        if (data.code === 'MISSING_API_KEY') {
+          switchTab('settings', document.querySelectorAll('.nav-btn')[3]);
+          setTimeout(() => document.getElementById('newGeminiKeys')?.focus(), 50);
+        }
+        return;
+      }
+      attachTaskStream(data.taskId, action);
+    }
+
+    async function stopCurrentTask() {
+      if (!currentTaskId) return;
+      await fetch(`/api/tasks/${currentTaskId}/stop`, { method: 'POST' });
+      document.getElementById('btnStopTask').style.display = 'none';
+      document.getElementById('consoleTitle').textContent = 'Đã dừng tác vụ';
+      showToast('Đã gửi lệnh dừng tác vụ');
+      loadSystemStatus();
+    }
+
+    async function loadSystemStatus() {
+      try {
+        const res = await fetch('/api/system-status');
+        systemStatus = await res.json();
+        const { env, geminiPool, profiles, linksText, daemonRunning } = systemStatus;
+
+        const enabledKeyCount = geminiPool?.enabledCount || 0;
+        document.getElementById('dotKey').className = 'dot ' + (enabledKeyCount > 0 ? 'ok' : 'err');
+        document.getElementById('dotKey').parentElement.lastElementChild.textContent = `Gemini Keys (${enabledKeyCount})`;
+        const pCount = [profiles.ecom, profiles.google, profiles.tiktok].filter(Boolean).length;
+        document.getElementById('dotProfiles').className = 'dot ' + (pCount === 3 ? 'ok' : pCount > 0 ? 'warn' : 'err');
+        document.getElementById('dotProfiles').parentElement.lastElementChild.textContent = `Profiles (${pCount}/3)`;
+        document.getElementById('dotDaemon').className = 'dot ' + (daemonRunning ? 'ok' : 'warn');
+
+        renderGeminiPool(geminiPool);
+        document.getElementById('cfgSheetId').value = env.GOOGLE_SHEET_ID;
+        document.getElementById('cfgSheetTab').value = env.GOOGLE_SHEET_TAB;
+        document.getElementById('cfgSaPath').value = env.GOOGLE_SERVICE_ACCOUNT_PATH;
+        document.getElementById('cfgVoiceLock').value = env.TTS_VOICE_LOCK || '';
+        document.getElementById('cfgTtsAccent').value = env.TTS_ACCENT || 'neutral';
+        document.getElementById('cfgTtsStyle').value = env.TTS_STYLE_PRESET || 'koc_steady';
+        document.getElementById('saHint').textContent = env.GOOGLE_SERVICE_ACCOUNT_EXISTS
+          ? 'Đã tìm thấy file Service Account JSON'
+          : 'Chưa có file JSON (chỉ cần nếu dùng Google Sheets)';
+
+        document.getElementById('profEcomStatus').textContent = profiles.ecom ? 'Đã có session đăng nhập' : 'Chưa đăng nhập';
+        document.getElementById('profGoogleStatus').textContent = profiles.google ? 'Đã có session đăng nhập' : 'Chưa đăng nhập';
+        document.getElementById('profTiktokStatus').textContent = profiles.tiktok ? 'Đã có session đăng nhập' : 'Chưa đăng nhập';
+
+        if (!document.getElementById('batchUrls').value) {
+          document.getElementById('batchUrls').value = linksText;
+        }
+
+        const btnDaemon = document.getElementById('btnDaemonToggle');
+        if (daemonRunning) {
+          btnDaemon.textContent = 'Tắt Daemon';
+          btnDaemon.className = 'danger';
+        } else {
+          btnDaemon.textContent = 'Bật Daemon';
+          btnDaemon.className = 'success';
+        }
+
+        const banner = document.getElementById('onboardingBanner');
+        if (banner) {
+          const missing = [];
+          if (!env.GEMINI_API_KEY_CONFIGURED) missing.push('Chưa nhập GEMINI_API_KEY');
+          if (pCount < 3) missing.push(`Mới đăng nhập ${pCount}/3 Profile trình duyệt`);
+          if (missing.length) {
+            banner.classList.add('visible');
+            banner.innerHTML = `
+              <div><strong>Chưa sẵn sàng chạy Pipeline:</strong> ${missing.join(' • ')}</div>
+              <div class="btn-row" style="margin:0">
+                ${!env.GEMINI_API_KEY_CONFIGURED ? `<button class="sm" onclick="switchTab('settings', document.querySelectorAll('.nav-btn')[3]); setTimeout(() => document.getElementById('newGeminiKeys')?.focus(), 50)">Nhập API Key</button>` : ''}
+                ${pCount < 3 ? `<button class="secondary sm" onclick="switchTab('settings', document.querySelectorAll('.nav-btn')[3])">Đăng nhập Profile</button>` : ''}
+              </div>
+            `;
+          } else {
+            banner.classList.remove('visible');
+          }
+        }
+      } catch {
+        showToast('Không thể kết nối tới Dashboard Server', 'err');
+      }
+    }
+
+    async function toggleDaemon() {
+      if (systemStatus?.daemonRunning && systemStatus?.daemonTaskId) {
+        await fetch(`/api/tasks/${systemStatus.daemonTaskId}/stop`, { method: 'POST' });
+        showToast('Đã tắt Google Sheets Daemon');
+        loadSystemStatus();
+      } else {
+        runAction('daemon-start', { interval: val('daemonInterval'), autoFlow: valChecked('sheetAutoFlow') });
+      }
+    }
+
+    function renderGeminiPool(pool) {
+      const listEl = document.getElementById('geminiKeyList');
+      const countEl = document.getElementById('poolCountLabel');
+      if (!listEl || !countEl) return;
+      const keys = pool?.keys || [];
+      countEl.textContent = `${pool?.enabledCount || 0}/${keys.length} đang bật`;
+      if (!keys.length) {
+        listEl.innerHTML = '<p class="muted">Chưa có API Key nào trong Pool. Dán key vào ô bên trái để thêm.</p>';
+        return;
+      }
+      listEl.innerHTML = keys.map((k) => {
+        const badge = k.isActive
+          ? '<span class="tag done">Chính</span>'
+          : (k.enabled ? '<span class="tag">Dự phòng</span>' : '<span class="tag warn">Đã tắt</span>');
+        return `
+          <div class="list-row">
+            <div style="min-width:0">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <strong>${k.label}</strong>
+                ${badge}
+              </div>
+              <div class="muted mono" style="font-size:12px">${k.masked}</div>
+            </div>
+            <div class="btn-row" style="margin:0">
+              ${!k.isActive ? `<button class="secondary sm" onclick="activateGeminiKey('${k.id}')">Chọn chính</button>` : ''}
+              <button class="secondary sm" onclick="testGeminiKey('${k.id}', this)">Test</button>
+              <button class="secondary sm" onclick="toggleGeminiKey('${k.id}')">${k.enabled ? 'Tắt' : 'Bật'}</button>
+              <button class="danger sm" onclick="deleteGeminiKey('${k.id}')">Xóa</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function addGeminiKeys() {
+      const keysText = val('newGeminiKeys').trim();
+      const label = val('newGeminiLabel').trim();
+      if (!keysText) return showToast('Vui lòng dán ít nhất 1 Gemini API Key', 'err');
+      const res = await fetch('/api/gemini-keys/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ keysText, label })
+      });
+      const data = await res.json();
+      if (!res.ok) return showToast(data.error || 'Không thêm được Key', 'err');
+      document.getElementById('newGeminiKeys').value = '';
+      document.getElementById('newGeminiLabel').value = '';
+      showToast(`Đã thêm ${data.added} Key${data.skipped ? ` (bỏ qua ${data.skipped} key trùng)` : ''}`);
+      loadSystemStatus();
+    }
+
+    async function activateGeminiKey(id) {
+      const res = await fetch(`/api/gemini-keys/${encodeURIComponent(id)}/activate`, { method: 'POST' });
+      if (res.ok) {
+        showToast('Đã đặt làm Key chính');
+        loadSystemStatus();
+      }
+    }
+
+    async function toggleGeminiKey(id) {
+      const res = await fetch(`/api/gemini-keys/${encodeURIComponent(id)}/toggle`, { method: 'POST' });
+      if (res.ok) {
+        showToast('Đã cập nhật trạng thái Key');
+        loadSystemStatus();
+      }
+    }
+
+    async function testGeminiKey(id, btn) {
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Đang test...';
+      try {
+        const res = await fetch(`/api/gemini-keys/${encodeURIComponent(id)}/test`, { method: 'POST' });
+        const data = await res.json();
+        if (data.ok) showToast(`Key "${data.label}" hoạt động tốt`);
+        else showToast(`Key "${data.label}" lỗi: ${data.error}`, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    }
+
+    async function deleteGeminiKey(id) {
+      const res = await fetch(`/api/gemini-keys/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      if (res.ok) {
+        showToast('Đã xóa Key khỏi Pool');
+        loadSystemStatus();
+      }
+    }
+
+    async function saveSettings() {
+      const payload = {
+        GOOGLE_SHEET_ID: val('cfgSheetId'),
+        GOOGLE_SHEET_TAB: val('cfgSheetTab'),
+        GOOGLE_SERVICE_ACCOUNT_PATH: val('cfgSaPath'),
+        TTS_VOICE_LOCK: val('cfgVoiceLock'),
+        TTS_ACCENT: val('cfgTtsAccent'),
+        TTS_STYLE_PRESET: val('cfgTtsStyle')
+      };
+      const res = await fetch('/api/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        await loadSystemStatus();
+        showToast('Đã lưu cấu hình .env');
+      } else {
+        showToast('Không thể lưu cấu hình .env', 'err');
+      }
+    }
+
+    async function saveLinksOnly() {
+      const res = await fetch('/api/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ linksText: val('batchUrls') })
+      });
+      if (res.ok) showToast('Đã lưu danh sách vào links.txt');
+      else showToast('Lỗi khi lưu links.txt', 'err');
+    }
+
+    function startSingleRun() {
+      const url = val('runUrl').trim();
+      if (!url) return showToast('Vui lòng nhập URL sản phẩm', 'err');
+      saveRunnerPrefs();
+      runAction('run', {
+        url,
+        affUrl: val('runAffUrl'),
+        commission: val('runCommission'),
+        voice: val('runVoice'),
+        publishMode: val('runPublishMode'),
+        autoFlow: valChecked('runAutoFlow'),
+        skipAff: valChecked('runSkipAff'),
+        force: valChecked('runForce')
+      });
+    }
+
+    function startBatchRun() {
+      const urlsText = val('batchUrls');
+      if (!urlsText.trim()) return showToast('Danh sách link trống', 'err');
+      runAction('batch', {
+        urlsText,
+        commission: val('batchCommission'),
+        publishMode: val('batchPublishMode'),
+        autoFlow: valChecked('batchAutoFlow')
+      });
+    }
+
+    function setJobFilter(mode, btn) {
+      jobFilter = mode;
+      document.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderJobList();
+    }
+
+    function renderJobList() {
+      const q = (document.getElementById('jobSearch')?.value || '').toLowerCase().trim();
+      const filtered = allJobs.filter((j) => {
+        const matchText = !q || j.clean_name.toLowerCase().includes(q) || j.id.toLowerCase().includes(q);
+        if (!matchText) return false;
+        if (jobFilter === 'done') return j.stages.rendered;
+        if (jobFilter === 'pending') return !j.stages.rendered;
+        return true;
+      });
+
+      document.getElementById('jobCount').textContent = allJobs.length;
+      const listEl = document.getElementById('jobList');
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<p class="muted">${allJobs.length ? 'Không tìm thấy Job khớp bộ lọc.' : 'Chưa có job nào. Dán link vào thanh Chạy 1-Click phía trên để bắt đầu.'}</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(j => `
+        <div class="job-item ${currentJobId === j.id ? 'active' : ''}" onclick="selectJob('${j.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectJob('${j.id}')}" role="button" tabindex="0">
+          <div class="job-title clamp-2">${j.clean_name}</div>
+          <div class="job-meta">
+            <span class="mono">${j.id}</span>
+            <span class="tabular">${j.total_duration_sec ? j.total_duration_sec + 's' : j.platform}</span>
+          </div>
+          <div class="stage-dots">
+            <span class="tag ${j.stages.raw ? 'done' : ''}">Raw</span>
+            <span class="tag ${j.stages.audit ? 'done' : ''}">Audit</span>
+            <span class="tag ${j.stages.script ? 'done' : ''}">TTS</span>
+            <span class="tag ${j.stages.rendered ? 'done' : ''}">Video</span>
+            ${j.policy_status === 'BLOCKED' ? '<span class="tag warn">Blocked</span>' : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function loadJobs() {
+      const listEl = document.getElementById('jobList');
+      try {
+        const res = await fetch('/api/jobs');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        allJobs = data.jobs || [];
+        renderJobList();
+
+        const alertsEl = document.getElementById('stockAlertsPanel');
+        if (data.alerts?.length) {
+          alertsEl.innerHTML = `<div class="alert-box">
+            <strong>${data.alerts.length} sản phẩm cảnh báo tồn kho:</strong><br/>
+            ${data.alerts.map(a => `• <b>${a.clean_name}</b> (${a.product_id}): ${a.reason}`).join('<br/>')}
+          </div>`;
+        } else {
+          alertsEl.innerHTML = '<p class="muted">Không có cảnh báo tồn kho.</p>';
+        }
+      } catch {
+        listEl.innerHTML = `<div class="alert-box">Không tải được danh sách Jobs. <button class="secondary sm" onclick="loadJobs()">Thử lại</button></div>`;
+      }
+    }
+
+    function markShotDirty(shotId) {
+      dirtyShots.add(shotId);
+      const card = document.getElementById('shot_card_' + shotId);
+      if (card) card.classList.add('dirty');
+      const bar = document.getElementById('batchEditBar');
+      const countEl = document.getElementById('dirtyCount');
+      if (bar && countEl) {
+        countEl.textContent = dirtyShots.size;
+        bar.classList.toggle('visible', dirtyShots.size > 0);
+      }
+    }
+
+    async function rerenderDirtyShots(id) {
+      if (!dirtyShots.size) return;
+      const btn = document.getElementById('btnBatchRerender');
+      btn.disabled = true;
+      btn.textContent = `Đang tạo TTS (${dirtyShots.size} Shot) & Render Remotion...`;
+      try {
+        const edits = Array.from(dirtyShots).map((shotId) => ({
+          shotId,
+          voiceover: document.getElementById('vo_' + shotId).value,
+          onScreen: document.getElementById('ons_' + shotId).value
+        }));
+        const res = await fetch('/api/rerender-batch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ productId: id, edits })
+        });
+        const out = await res.json();
+        if (!res.ok) throw new Error(out.error);
+        showToast(`Đã cập nhật ${out.count} Shot và render lại 3 bản video (1 lần render)`);
+        dirtyShots.clear();
+        selectJob(id);
+      } catch (e) {
+        showToast('Lỗi: ' + e.message, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function getSeoCopyText(ch) {
+      const meta = currentJobData?.metadata;
+      if (!meta) return '';
+      const chData = meta[ch] || {};
+      if (ch === 'tiktok') {
+        const tags = Array.isArray(chData.hashtags) ? chData.hashtags.join(' ') : (chData.hashtags || '');
+        return [chData.seo_caption, tags, chData.cart_anchor_text ? `Giỏ hàng: ${chData.cart_anchor_text}` : ''].filter(Boolean).join('\n\n');
+      }
+      if (ch === 'facebook_reels') {
+        const tags = Array.isArray(chData.hashtags) ? chData.hashtags.join(' ') : (chData.hashtags || '');
+        return [chData.post_caption, tags].filter(Boolean).join('\n\n');
+      }
+      if (ch === 'youtube_shorts') {
+        const tags = Array.isArray(chData.tags) ? chData.tags.join(', ') : (chData.tags || '');
+        return [chData.seo_title, chData.description, tags ? `Tags: ${tags}` : ''].filter(Boolean).join('\n\n');
+      }
+      return '';
+    }
+
+    function getReelsPinnedComment() {
+      return currentJobData?.metadata?.facebook_reels?.pinned_comment_template || '';
+    }
+
+    async function selectJob(id) {
+      currentJobId = id;
+      deleteConfirmId = null;
+      dirtyShots.clear();
+      renderJobList();
+
+      const ws = document.getElementById('workspaceContent');
+      ws.innerHTML = '<div class="skeleton" style="height:90px;margin-bottom:14px"></div><div class="skeleton" style="height:220px"></div>';
+
+      try {
+        const res = await fetch('/api/jobs/' + encodeURIComponent(id));
+        if (!res.ok) throw new Error('Không tải được chi tiết Job');
+        const job = await res.json();
+        currentJobData = job;
+
+        const qaLink = job.hasQaBoard ? `<a href="/files/${id}/qa_board.html" target="_blank" style="color:var(--accent)">QA Prompt Board</a>` : '';
+        const seoLink = job.hasPublishPack ? `<a href="/files/${id}/final_output/publish_pack.md" target="_blank" style="color:var(--accent)">Gói SEO Copy-Paste</a>` : '';
+        const affLinkBtn = job.raw?.affiliate_url
+          ? `<button class="secondary sm" onclick="copyText('${job.raw.affiliate_url.replace(/'/g, "\\'")}', 'Link Affiliate')">Copy Link AFF</button>`
+          : '';
+
+        ws.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+            <div style="min-width:0;flex:1">
+              <h2 class="clamp-2">${job.clean_name}</h2>
+              <div class="muted tabular">ID: <span class="mono">${id}</span> • Thời lượng: ${job.total_duration_sec || 0}s ${qaLink ? ' • ' + qaLink : ''} ${seoLink ? ' • ' + seoLink : ''}</div>
+            </div>
+            <div class="btn-row" style="margin:0">
+              ${affLinkBtn}
+              <button class="secondary sm" onclick="runAction('run', { resumeId: '${id}', publishMode: 'none' })">Chạy tiếp / Resume</button>
+              <button class="secondary sm" onclick="runAction('render', { productId: '${id}' })">Render Remotion</button>
+              <button class="danger sm" id="btnDel_${id}" onclick="deleteJob('${id}')">Xóa Job</button>
+            </div>
+          </div>
+
+          <div class="subtabs">
+            <div class="subtab-group">
+              <button class="subtab-btn ${currentSubtab === 'shots' ? 'active' : ''}" onclick="switchSubtab('shots', '${id}')">Kịch bản &amp; TTS (${job.shots.length})</button>
+              <button class="subtab-btn ${currentSubtab === 'videos' ? 'active' : ''}" onclick="switchSubtab('videos', '${id}')">Video &amp; Xuất bản</button>
+              <button class="subtab-btn ${currentSubtab === 'data' ? 'active' : ''}" onclick="switchSubtab('data', '${id}')">Audit &amp; Policy &amp; SEO</button>
+            </div>
+          </div>
+
+          <div id="subtab-shots" style="display:${currentSubtab === 'shots' ? 'block' : 'none'}">
+            <div id="batchEditBar" class="batch-edit-bar">
+              <span>Đã sửa <strong id="dirtyCount" class="tabular">0</strong> Shot — bấm để cập nhật TTS &amp; render 1 lần duy nhất</span>
+              <button id="btnBatchRerender" class="sm" onclick="rerenderDirtyShots('${id}')">Lưu &amp; Re-render Tất cả Shot đã sửa</button>
+            </div>
+            ${job.shots.length ? job.shots.map(s => `
+              <div class="shot-card" id="shot_card_${s.shot_id}">
+                <div class="shot-head">
+                  <span class="badge tabular">Shot #${s.shot_id} • ${s.beat} (${s.exact_duration_sec}s)</span>
+                  <audio controls src="/files/${id}/assets/audio/voice_shot_${String(s.shot_id).padStart(2, '0')}.wav?t=${Date.now()}"></audio>
+                </div>
+                <label for="ons_${s.shot_id}">Chữ Hook/Nhãn trên màn hình</label>
+                <input type="text" id="ons_${s.shot_id}" value="${(s.on_screen_text || '').replace(/"/g, '&quot;')}" oninput="markShotDirty(${s.shot_id})" />
+                <label for="vo_${s.shot_id}">Lời thoại Voiceover (Sửa từ ngọng tại đây • Ctrl+Enter để render riêng Shot này)</label>
+                <textarea id="vo_${s.shot_id}" rows="2" oninput="markShotDirty(${s.shot_id})" onkeydown="if((e.ctrlKey||e.metaKey)&&e.key==='Enter') rerenderShot('${id}', ${s.shot_id})">${s.voiceover_text || ''}</textarea>
+                <button id="btn_${s.shot_id}" class="secondary sm" style="margin-top:10px" onclick="rerenderShot('${id}', ${s.shot_id})">Cập nhật riêng Shot #${s.shot_id}</button>
+              </div>
+            `).join('') : `
+              <div class="empty-state" style="margin:20px auto">
+                <h3>Job chưa có dữ liệu kịch bản TTS</h3>
+                <p class="muted">Quá trình xử lý có thể đã dừng ở bước trước. Bấm nút bên dưới để chạy tiếp tự động.</p>
+                <button onclick="runAction('run', { resumeId: '${id}', publishMode: 'none' })">Chạy tiếp từ bước hiện tại</button>
+              </div>
+            `}
+          </div>
+
+          <div id="subtab-videos" style="display:${currentSubtab === 'videos' ? 'block' : 'none'}">
+            <div class="card">
+              <h3>Xuất bản lên 3 nền tảng</h3>
+              <div class="btn-row">
+                <button onclick="runAction('publish', { productId: '${id}', mode: 'draft' })">Lưu Bản Nháp (Draft) cả 3 kênh</button>
+                <button class="success" onclick="runAction('publish', { productId: '${id}', mode: 'schedule' })">Lên lịch Đăng tự động (Schedule)</button>
+              </div>
+            </div>
+            <div class="grid-3">
+              ${[
+                { key: 'tiktok', label: 'TikTok' },
+                { key: 'facebook_reels', label: 'Facebook Reels' },
+                { key: 'youtube_shorts', label: 'YouTube Shorts' }
+              ].map(({ key, label }) => {
+                const seoText = getSeoCopyText(key);
+                const pinnedReels = key === 'facebook_reels' ? getReelsPinnedComment() : '';
+                return `
+                  <div class="video-box">
+                    <h3>${label}</h3>
+                    ${job.videos[key]
+                      ? `<video controls src="${job.videos[key]}?t=${Date.now()}"></video>
+                         <div class="btn-row" style="justify-content:center;margin-top:8px">
+                           <a href="${job.videos[key]}" download>Tải MP4</a>
+                           ${seoText ? `<button class="secondary sm" onclick="copyText(getSeoCopyText('${key}'), 'SEO ${label}')">Copy SEO</button>` : ''}
+                           ${pinnedReels ? `<button class="secondary sm" onclick="copyText(getReelsPinnedComment(), 'Bình luận Ghim Reels')">Copy Ghim</button>` : ''}
+                         </div>`
+                      : `<p class="muted" style="padding:36px 0">Chưa render bản ${label}</p>
+                         <button class="secondary sm" onclick="runAction('render', { productId: '${id}' })">Render ngay</button>`}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div id="subtab-data" style="display:${currentSubtab === 'data' ? 'block' : 'none'}">
+            <div class="grid-2">
+              <div class="card">
+                <h3>Audit &amp; Góc khuất (02_audit.json)</h3>
+                <pre class="json-view">${JSON.stringify(job.audit || {}, null, 2)}</pre>
+              </div>
+              <div class="card">
+                <h3>Kiểm duyệt Policy (03_compliance.json)</h3>
+                <pre class="json-view">${JSON.stringify(job.policy || {}, null, 2)}</pre>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Metadata SEO 3 Nền tảng (07_metadata.json)</h3>
+              <pre class="json-view">${JSON.stringify(job.metadata || {}, null, 2)}</pre>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        ws.innerHTML = `<div class="alert-box">Lỗi tải Job: ${err.message} <button class="secondary sm" onclick="selectJob('${id}')">Thử lại</button></div>`;
+      }
+    }
+
+    function switchSubtab(tab, jobId) {
+      currentSubtab = tab;
+      selectJob(jobId);
+    }
+
+    async function deleteJob(id) {
+      const btn = document.getElementById('btnDel_' + id);
+      if (deleteConfirmId !== id) {
+        deleteConfirmId = id;
+        btn.textContent = 'Xác nhận xóa?';
+        setTimeout(() => {
+          if (deleteConfirmId === id) {
+            deleteConfirmId = null;
+            if (btn) btn.textContent = 'Xóa Job';
+          }
+        }, 3500);
+        return;
+      }
+      const res = await fetch('/api/jobs/' + encodeURIComponent(id), { method: 'DELETE' });
+      if (res.ok) {
+        currentJobId = null;
+        deleteConfirmId = null;
+        document.getElementById('workspaceContent').innerHTML = '<div class="empty-state"><h2>Đã xóa Job</h2><p class="muted">Chọn một Job khác ở danh sách bên trái.</p></div>';
+        showToast(`Đã xóa Job ${id}`);
+        loadJobs();
+      } else {
+        showToast('Không thể xóa Job', 'err');
+      }
+    }
+
+    async function rerenderShot(id, shotId) {
+      const btn = document.getElementById('btn_' + shotId);
+      btn.disabled = true;
+      btn.innerText = 'Đang tạo lại TTS & Render Remotion...';
+      try {
+        const res = await fetch('/api/rerender-shot', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            productId: id,
+            shotId,
+            voiceover: document.getElementById('vo_' + shotId).value,
+            onScreen: document.getElementById('ons_' + shotId).value
+          })
+        });
+        const out = await res.json();
+        if (!res.ok) throw new Error(out.error);
+        showToast(`Đã cập nhật Shot #${shotId} và render lại 3 video`);
+        selectJob(id);
+      } catch (e) {
+        showToast('Lỗi: ' + e.message, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    const THEME_KEY = 'affiliateflow_theme_v1';
+    const SUN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+    const MOON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+    function applyTheme(theme) {
+      const next = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      const btn = document.getElementById('btnThemeToggle');
+      if (btn) {
+        btn.innerHTML = next === 'light' ? `${MOON_SVG}<span>Tối</span>` : `${SUN_SVG}<span>Sáng</span>`;
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+      const next = current === 'light' ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY) || 'dark';
+      applyTheme(saved);
+    }
+
+    initTheme();
+    loadRunnerPrefs();
+    loadSystemStatus();
+    loadJobs();
+    refreshTaskSelector();
+  </script>
+</body>
+</html>

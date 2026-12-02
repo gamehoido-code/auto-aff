@@ -1,0 +1,11 @@
+node_modules/
+.env
+config/profiles/
+config/google-service-account.json
+config/gemini_keys.json
+jobs/*
+!jobs/.gitkeep
+remotion/public/current_job/
+logs/
+*.mp4
+*.wav

@@ -1,0 +1,31 @@
+{
+  "name": "affiliate-flow-antigravity",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "End-to-end automated multi-platform Affiliate Video Pipeline (Shopee, Lazada, TikTok Shop -> Veo 3.1 -> Remotion 9:16 -> Auto Publish & Revenue Sync)",
+  "scripts": {
+    "setup": "node affiliate-cli.mjs setup",
+    "init:sfx": "node scripts/init_sfx_pack.mjs",
+    "run:fast": "node affiliate-cli.mjs run",
+    "run:veo": "node affiliate-cli.mjs run --auto-flow",
+    "batch": "node affiliate-cli.mjs batch ./links.txt",
+    "sheet:sync": "node affiliate-cli.mjs sheet-sync",
+    "sheet:daemon": "node affiliate-cli.mjs daemon --interval 120 --auto-flow",
+    "optimize": "node affiliate-cli.mjs optimize --days 30 --publish-mode schedule",
+    "guard:stock": "node scripts/12_link_stock_guard.mjs",
+    "dashboard": "node dashboard/server.mjs",
+    "studio:remotion": "npx remotion studio remotion/src/index.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^0.14.0",
+    "@remotion/bundler": "^4.0.280",
+    "@remotion/cli": "^4.0.280",
+    "@remotion/renderer": "^4.0.280",
+    "dotenv": "^16.4.7",
+    "googleapis": "^144.0.0",
+    "playwright": "^1.51.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sharp": "^0.33.5"
+  }
+}

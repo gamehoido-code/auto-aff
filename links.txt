@@ -1,0 +1,2 @@
+# Dán mỗi dòng 1 đường link sản phẩm Shopee / Lazada / TikTok Shop để chạy chế độ batch
+# https://shopee.vn/san-pham-mau-1
